@@ -1,0 +1,7 @@
+tls.key
+tls.crt
+*.pem
+*.key
+kubeconfig
+.kube/
+.env
