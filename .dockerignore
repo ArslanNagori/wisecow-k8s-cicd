@@ -1,6 +1,6 @@
 .git
 .github
 k8s
-scripts
-*.md
-LICENSE
+kind
+screenshots
+README.md
