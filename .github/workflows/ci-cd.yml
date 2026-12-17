@@ -36,16 +36,10 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
-      - name: Connect to the cluster
-        env:
-          KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
-        run: |
-          mkdir -p ~/.kube
-          echo "$KUBE_CONFIG" | base64 -d > ~/.kube/config
-
       - name: Deploy the new image
         run: |
+          export PATH="$PATH:/snap/bin"
           kubectl set image deployment/wisecow wisecow=${{ env.IMAGE }}:${{ github.sha }} -n wisecow
           kubectl rollout status deployment/wisecow -n wisecow
