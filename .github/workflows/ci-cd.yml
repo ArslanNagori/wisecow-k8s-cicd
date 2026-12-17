@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/wisecow
+  IMAGE: ghcr.io/arslannagori/wisecow
 
 jobs:
   build:
